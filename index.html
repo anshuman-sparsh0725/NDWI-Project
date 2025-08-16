@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mapping Water from Space: The NDWI Project</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+
+        <header class="text-center my-8 md:my-16">
+            <h1 class="text-4xl md:text-6xl font-black gradient-text">Mapping Water from Space</h1>
+            <p class="mt-4 text-lg md:text-xl text-gray-600">An Infographic on Using Satellite Technology to Analyze the Kosi River Basin</p>
+        </header>
+
+        <main>
+            <section id="introduction" class="mb-12 md:mb-20">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                    <div class="md:col-span-2 bg-white p-8 rounded-2xl shadow-lg">
+                        <h2 class="text-2xl font-bold text-[#003F5C] mb-4">What is NDWI?</h2>
+                        <p class="text-base leading-relaxed">
+                            The Normalized Difference Water Index (NDWI) is a powerful remote sensing technique used to highlight open water features in satellite imagery. By comparing how much Green light is reflected versus how much Near-Infrared (NIR) light is absorbed, NDWI can effectively separate water bodies from land. For this project, we used data from the high-resolution Sentinel-2 satellite to apply this index.
+                        </p>
+                    </div>
+                    <div class="bg-[#003F5C] text-white p-8 rounded-2xl shadow-lg text-center">
+                        <span class="text-6xl font-black block">10m</span>
+                        <span class="text-xl font-semibold mt-2 block">Resolution</span>
+                        <p class="text-sm opacity-80 mt-1">of Sentinel-2 Bands</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="study-area" class="mb-12 md:mb-20 text-center">
+                <h2 class="text-3xl font-bold mb-2 text-[#003F5C]">The Study Area: Kosi Basin, Bihar</h2>
+                <p class="max-w-3xl mx-auto text-gray-600 mb-8">
+                    The Kosi River is a major tributary of the Ganges, known for its dynamic and ever-shifting channels. Its complex, braided nature makes it a perfect case study for testing the effectiveness of NDWI in a real-world environment.
+                </p>
+                <div class="bg-white p-6 rounded-2xl shadow-lg">
+                    <div class="chart-container">
+                        <canvas id="areaCompositionChart"></canvas>
+                    </div>
+                    <p class="mt-4 font-semibold text-gray-700">Area Composition Analysis</p>
+                    <p class="text-sm text-gray-500">A significant portion of the analyzed basin area was identified as surface water.</p>
+                </div>
+            </section>
+
+            <section id="methodology" class="mb-12 md:mb-20">
+                <h2 class="text-3xl font-bold text-center mb-8 text-[#003F5C]">The 4-Step Cloud Analysis Process</h2>
+                <p class="max-w-3xl mx-auto text-gray-600 mb-12 text-center">
+                    The entire project was completed on the Google Earth Engine, a cloud platform that allows for rapid analysis of vast amounts of satellite data. This workflow avoids large downloads and leverages powerful servers for near-instant calculations.
+                </p>
+                <div class="flex flex-col md:flex-row justify-between items-center space-y-8 md:space-y-0 md:space-x-4">
+                    <div class="flex-1 text-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg h-full flex flex-col justify-center">
+                            <div class="text-4xl mb-3">🛰️</div>
+                            <h3 class="font-bold text-lg text-[#58508D]">1. Image Acquisition</h3>
+                            <p class="text-sm text-gray-600 mt-2">Load cloud-free Sentinel-2 imagery for the Kosi Basin from a post-monsoon period.</p>
+                        </div>
+                    </div>
+                    <div class="text-4xl text-[#BC5090] font-light hidden md:block">→</div>
+                    <div class="flex-1 text-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg h-full flex flex-col justify-center">
+                            <div class="text-4xl mb-3">🔬</div>
+                            <h3 class="font-bold text-lg text-[#58508D]">2. NDWI Calculation</h3>
+                            <p class="text-sm text-gray-600 mt-2">Apply the NDWI formula to the image's Green and Near-Infrared bands.</p>
+                        </div>
+                    </div>
+                    <div class="text-4xl text-[#BC5090] font-light hidden md:block">→</div>
+                    <div class="flex-1 text-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg h-full flex flex-col justify-center">
+                            <div class="text-4xl mb-3">💧</div>
+                            <h3 class="font-bold text-lg text-[#58508D]">3. Water Extraction</h3>
+                            <p class="text-sm text-gray-600 mt-2">Create a mask by selecting all pixels where the NDWI value is greater than zero.</p>
+                        </div>
+                    </div>
+                    <div class="text-4xl text-[#BC5090] font-light hidden md:block">→</div>
+                    <div class="flex-1 text-center">
+                        <div class="bg-white p-6 rounded-2xl shadow-lg h-full flex flex-col justify-center">
+                            <div class="text-4xl mb-3">🗺️</div>
+                            <h3 class="font-bold text-lg text-[#58508D]">4. Visualization</h3>
+                            <p class="text-sm text-gray-600 mt-2">Display the final water mask as a clear map of all surface water bodies.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="results" class="mb-12 md:mb-20">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                        <h3 class="text-xl font-bold text-[#003F5C] mb-4">The Science: NDWI Formula</h3>
+                        <div class="bg-gray-100 p-6 rounded-lg text-center">
+                            <p class="text-2xl font-mono tracking-wider">
+                                <span class="text-green-600 font-bold">(Green</span> - <span class="text-red-600 font-bold">NIR)</span>
+                                <span class="block text-4xl font-thin mx-auto my-2 w-24 border-b-2 border-gray-400"></span>
+                                <span class="text-green-600 font-bold">(Green</span> + <span class="text-red-600 font-bold">NIR)</span>
+                            </p>
+                        </div>
+                        <p class="mt-4 text-sm text-gray-600">Water strongly absorbs Near-Infrared (NIR) light but reflects Green light. This difference is what the formula leverages, resulting in high positive values for water and negative values for land and vegetation.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-2xl shadow-lg">
+                         <h3 class="text-xl font-bold text-[#003F5C] mb-4">Distribution of NDWI Values</h3>
+                        <div class="chart-container mt-8">
+                            <canvas id="ndwiDistributionChart"></canvas>
+                        </div>
+                         <p class="mt-4 text-sm text-gray-600">The analysis reveals a clear separation in values. The spike in positive values (greater than 0) represents the pixels successfully identified as water, forming the basis of our final map.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section id="conclusion" class="text-center bg-[#003F5C] text-white p-8 md:p-12 rounded-2xl shadow-lg">
+                <h2 class="text-3xl font-bold mb-4">Key Takeaways</h2>
+                <div class="max-w-2xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+                    <div class="bg-white/20 p-6 rounded-lg">
+                        <h3 class="font-semibold text-lg">✓ Highly Efficient</h3>
+                        <p class="text-sm opacity-90 mt-2">Using GEE, this method is incredibly fast for mapping water over large areas.</p>
+                    </div>
+                    <div class="bg-white/20 p-6 rounded-lg">
+                        <h3 class="font-semibold text-lg">✗ Potential Limitation</h3>
+                        <p class="text-sm opacity-90 mt-2">Dark features like cloud shadows can sometimes be misclassified as water.</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="text-center mt-16 pb-8">
+            <p class="text-sm text-gray-500">Infographic created based on the project from the Summer Training Programme on Remote Sensing and GIS.</p>
+            <p class="text-xs text-gray-400 mt-2">Data Source: Copernicus Sentinel-2 | Analysis Platform: Google Earth Engine</p>
+        </footer>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
